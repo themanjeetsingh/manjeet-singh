@@ -1,4 +1,4 @@
-# Decap CMS — GitHub repo connect hone par repo/branch yahan set hoga
+# Decap CMS — connected to the GitHub repository below
 backend:
   name: github
   repo: themanjeetsingh/manjeet-singh
@@ -13,5 +13,5 @@ collections:
     slug: "{{slug}}"
     fields:
       - { label: "Title", name: "title", widget: "string" }
-      - { label: "Description (Google me dikhega)", name: "description", widget: "text" }
+      - { label: "Description (shown on Google)", name: "description", widget: "text" }
       - { label: "Body", name: "body", widget: "markdown" }
