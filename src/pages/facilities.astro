@@ -1,0 +1,14 @@
+---
+import Inner from '../components/Inner.astro';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const fac=[['Welcoming Classrooms','Comfortable, bright rooms where children feel settled, attentive and eager to learn.','images/stock-classroom.jpg'],['Reading Culture','A love of books is nurtured early, building vocabulary, imagination and independent thinking.','images/stock-library.jpg'],['Activities & Teamwork','Group activities teach cooperation, leadership and the joy of achieving together.','images/stock-play.jpg'],['Play & Physical Growth','Open play and games support health, coordination and happy, confident children.','images/stock-sports.jpg'],['Safe, Caring Environment','A caring atmosphere where every child is known, guided and encouraged every day.','images/stock-reading.jpg']];
+---
+<Inner title="Facilities | R S Care Public School, Greater Noida" description="Facilities at R S Care Public School, Tilpata Karanwas, Greater Noida — welcoming classrooms, reading culture, activities and a safe, caring environment." heading="Facilities" label="Campus Life" intro="Calm spaces made for learning.">
+  <section><div class="wrap">
+    <p class="label sky">Our Campus</p><h2 class="big">Spaces that support learning</h2>
+    <div class="gallery">
+      {fac.map(([t,d,img])=><article class="fac"><img src={`${base}${img}`} alt={t} /><div class="pad"><h3>{t}</h3><p>{d}</p></div></article>)}
+    </div>
+    <p style="margin-top:2rem"><a class="btn navy" href={`${base}contact/`}>Visit the School</a></p>
+  </div></section>
+</Inner>

@@ -1,0 +1,20 @@
+---
+import Inner from '../components/Inner.astro';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<Inner title="Contact | R S Care Public School, Tilpata Karanwas, Greater Noida" description="Contact R S Care Public School, Tilpata Karanwas, Greater Noida – 201306. Call or WhatsApp +91 93139 20766. School timing 7:00 a.m. to 1:00 p.m." heading="Contact & Visit" label="Get in Touch" intro="We would be happy to welcome you to our school.">
+  <section><div class="wrap split">
+    <div>
+      <p class="label sky">Visit Us</p><h2 class="big">R S Care Public School</h2>
+      <p class="lead">Tilpata Karanwas, Greater Noida,<br />Uttar Pradesh – 201306, India</p>
+      <p>School timing: <strong>7:00 a.m. – 1:00 p.m.</strong><br />
+      Phone / WhatsApp: <a href="tel:+919313920766"><strong>+91 93139 20766</strong></a><br />
+      Email: <a href="mailto:rscareinsurance@gmail.com">rscareinsurance@gmail.com</a></p>
+      <div style="display:flex;gap:.8rem;flex-wrap:wrap">
+        <a class="btn navy" href="https://www.google.com/maps/search/?api=1&query=R+S+Care+Public+School+Tilpata+Karanwas+Greater+Noida+201306" target="_blank" rel="noopener">Get Directions</a>
+        <a class="btn" href={`${base}admissions/`}>Admission Enquiry</a>
+      </div>
+    </div>
+    <div class="ph"><img src={`${base}images/student-flag.jpg`} alt="R S Care Public School student" /></div>
+  </div></section>
+</Inner>

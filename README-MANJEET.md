@@ -18,3 +18,12 @@
 - PIN code, principal ka naam/message, aur zyada asli photos milne par site aur behtar hogi.
 - Publish nahi kiya gaya. Domain + Cloudflare Pages deploy Manjeet ki permission ke baad.
 - Decap CMS admin (/admin) ke liye GitHub repo + OAuth setup publish ke samay lagega.
+
+## Photo credits (illustrative stock, Pexels free licence)
+- stock-classroom.jpg — Yan Krukau, Pexels photo 8613100
+- stock-library.jpg — Thirdman, Pexels photo 8926887
+- stock-sports.jpg — Thirdman, Pexels photo 8927014
+- stock-art.jpg — Pavel Danilyuk, Pexels photo 8382268
+- stock-reading.jpg — Ron Lach, Pexels photo 10638213
+- stock-play.jpg — Kampus Production, Pexels photo 8813512
+Real school photos: crest.png, student-flag.jpg, teacher-classroom.jpg (from previous school website).

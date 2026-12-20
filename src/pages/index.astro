@@ -1,91 +1,175 @@
 ---
 import Base from '../layouts/Base.astro';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const diff = [
+  ['Academic Excellence','Strong concepts, clear English and steady daily practice help every child understand deeply and perform with confidence.','images/stock-classroom.jpg'],
+  ['Character & Life Skills','Honesty, discipline, kindness and respect are practised every day, so good values become a natural habit.','images/stock-art.jpg'],
+  ['Experiential Learning','Children learn by asking, observing and doing — lessons connect with real life, not only with the textbook.','images/stock-library.jpg'],
+  ['Sports & Activities','Games, physical activity and healthy competition keep children active, energetic and full of team spirit.','images/stock-sports.jpg'],
+  ['Culture & Co-Curricular','Celebrations, performances and creative activities give every child a stage to express talent and pride.','images/stock-art.jpg'],
+  ['Supportive Community','Teachers know every child personally, and parents are partners in the journey — guidance is always close at hand.','images/stock-reading.jpg'],
+];
+const motto = [
+  ['Academics','Concepts first, confidence always.','academics/','#0d2450'],
+  ['Facilities','Calm spaces made for learning.','facilities/','#14507e'],
+  ['Gallery','Moments from our school days.','gallery/','#7a5c10'],
+  ['Admissions','Begin the journey with a visit.','admissions/','#0d2450'],
+  ['About','A school built on care and trust.','about/','#14507e'],
+];
+const fac = [
+  ['Welcoming Classrooms','Comfortable, bright rooms where children feel settled, attentive and eager to learn.','images/stock-classroom.jpg'],
+  ['Reading Culture','A love of books is nurtured early, building vocabulary, imagination and independent thinking.','images/stock-library.jpg'],
+  ['Activities & Teamwork','Group activities teach cooperation, leadership and the joy of achieving together.','images/stock-play.jpg'],
+  ['Play & Physical Growth','Open play and games support health, coordination and happy, confident children.','images/stock-sports.jpg'],
+  ['Safe, Caring Environment','A caring atmosphere where every child is known, guided and encouraged every day.','images/stock-reading.jpg'],
+];
 ---
 <Base title="R S Care Public School | Tilpata Karanwas, Greater Noida"
-      description="R S Care Public School, Tilpata Karanwas, Greater Noida — an English-medium school building strong foundations with care, confidence and character. Admissions enquiry: call +91 93139 20766.">
-  <div class="hero"><div class="wrap">
-    <div>
-      <p class="kicker">Tilpata Karanwas · Greater Noida</p>
-      <h1>Where young minds find their wings</h1>
-      <p>R S Care Public School is an English-medium school where children learn with confidence in a caring environment, guided by experienced and dedicated teachers.</p>
-      <p>
-        <a class="btn" href={`${base}admissions/`}>How to Apply</a>
-        <a class="btn alt" href="tel:+919313920766">Call: 93139 20766</a>
-      </p>
+  description="R S Care Public School, Tilpata Karanwas, Greater Noida — an English-medium school building strong foundations with care, confidence and character. Admissions enquiry: call +91 93139 20766.">
+
+  <div class="hero">
+    <div class="slides">
+      <div class="slide on"><img src={`${base}images/student-flag.jpg`} alt="Student of R S Care Public School with the Tiranga" /></div>
+      <div class="slide"><img src={`${base}images/stock-classroom.jpg`} alt="Children learning in a classroom" /></div>
+      <div class="slide"><img src={`${base}images/stock-sports.jpg`} alt="Children playing on the school field" /></div>
     </div>
-    <img src={`${base}images/student-flag.jpg`} alt="A student of R S Care Public School with the Indian flag" width="720" height="856" loading="eager" />
+    <div class="inner"><div class="wrap">
+      <p class="label" style="color:var(--gold2)">R S Care Public School · Greater Noida</p>
+      <h1>Young Minds, Strong Foundations</h1>
+      <p class="sub">Admissions Open — an English-medium school in Tilpata Karanwas where care, confidence and character grow together.</p>
+      <div class="cta">
+        <a class="btn" href={`${base}admissions/`}>Enquire Now</a>
+        <a class="btn ghost" href={`${base}contact/`}>Visit Us</a>
+      </div>
+    </div></div>
+    <div class="dots-nav" id="heroDots"><button class="on" aria-label="Slide 1"></button><button aria-label="Slide 2"></button><button aria-label="Slide 3"></button></div>
+  </div>
+
+  <section><div class="wrap split">
+    <div class="ph"><img src={`${base}images/teacher-classroom.jpg`} alt="Learning in the classroom at R S Care Public School" /></div>
+    <div>
+      <p class="label sky">The School</p>
+      <h2 class="big">Where every child is known, guided and encouraged</h2>
+      <p class="lead">For 25 years, R S Care Public School has served families of Tilpata Karanwas and nearby areas with sincere teaching and a caring environment.</p>
+      <p>We believe a strong beginning shapes a bright future. With clear English, strong concepts and good values, our children grow in knowledge, confidence and character — step by step, day by day.</p>
+      <a class="btn navy" href={`${base}about/`}>Know More</a>
+    </div>
+  </div></section>
+
+  <div class="stats"><div class="wrap row">
+    <div><b>25 Years</b><span>Of Trust</span></div>
+    <div><b>English</b><span>Medium School</span></div>
+    <div><b>7:00 a.m. – 1:00 p.m.</b><span>School Timing</span></div>
+    <div><b>Greater Noida</b><span>Tilpata Karanwas</span></div>
   </div></div>
 
   <section><div class="wrap">
-    <div class="facts">
-      <div class="fact"><strong>English Medium</strong>Strong language and learning skills</div>
-      <div class="fact"><strong>School Timing</strong>7:00 a.m. to 1:00 p.m.</div>
-      <div class="fact"><strong>25 Years</strong>Trusted by parents since the beginning</div>
-      <div class="fact"><strong>Location</strong>Tilpata Karanwas, Greater Noida</div>
+    <p class="label sky">Why Families Choose Us</p>
+    <h2 class="big">The R S Care Difference</h2>
+    <div class="tabs">
+      <div class="tabbtns" id="tabBtns">
+        {diff.map(([t],i) => <button class={i===0?'on':''} data-i={i}>{t}<span class="n">0{i+1}</span></button>)}
+      </div>
+      <div>
+        {diff.map(([t,d,img],i) => (
+          <div class={`tabpanel ${i===0?'on':''}`} data-p={i}>
+            <img src={`${base}${img}`} alt={t} />
+            <h3 style="font-size:1.6rem;margin:.8em 0 .2em">{t}</h3>
+            <p class="lead">{d}</p>
+          </div>
+        ))}
+        <p class="counter" id="tabCount">01 / 06</p>
+      </div>
     </div>
   </div></section>
 
-  <section id="about"><div class="wrap split">
+  <section style="padding-top:0"><div class="wrap">
+    <p class="label sky">Explore</p>
+    <h2 class="big">Discover Our School</h2>
+    <div class="strip">
+      {motto.map(([t,d,u,c]) => (
+        <a class="motto" href={`${base}${u}`} style={`background:linear-gradient(160deg,${c},#071633)`}>
+          <p class="label" style="color:var(--gold2)">R S Care</p><h3>{t}</h3><p>{d}</p><span style="font-weight:700">Explore →</span>
+        </a>
+      ))}
+    </div>
+  </div></section>
+
+  <section style="background:#f3f7fb"><div class="wrap">
+    <p class="label sky">Facilities</p>
+    <h2 class="big">Spaces That Support Learning</h2>
+    <div class="strip">
+      {fac.map(([t,d,img]) => (
+        <article class="fac"><img src={`${base}${img}`} alt={t} /><div class="pad"><h3>{t}</h3><p>{d}</p></div></article>
+      ))}
+    </div>
+    <a class="btn navy" href={`${base}facilities/`}>View Facilities</a>
+  </div></section>
+
+  <section class="principal" id="principal"><div class="wrap">
+    <img src={`${base}images/crest.png`} alt="R S Care Public School crest" />
+    <p class="label" style="margin-top:1rem">Principal&rsquo;s Message</p>
+    <blockquote>&ldquo;For 25 years, R S Care Public School has provided quality education and earned the trust of parents through strong results and sincere care for every child. We invite you to visit our school and begin your child&rsquo;s bright future with us.&rdquo;</blockquote>
+    <p><strong style="color:var(--navy)">Ranbir Singh</strong><br /><span class="note">Principal, R S Care Public School</span></p>
+  </div></section>
+
+  <section><div class="wrap">
+    <div class="glasswrap">
+      <img src={`${base}images/student-flag.jpg`} alt="" />
+      <div class="glass">
+        <p class="label" style="color:var(--gold2)">Admissions Open</p>
+        <h2 class="big">Begin Your Child&rsquo;s Journey With Us</h2>
+        <ol class="steps">
+          <li><strong>Enquire</strong> — call, WhatsApp or send the enquiry form.</li>
+          <li><strong>Visit</strong> — see our campus and meet our teachers.</li>
+          <li><strong>Register</strong> — our office will guide you through every step.</li>
+        </ol>
+        <div style="display:flex;gap:.8rem;flex-wrap:wrap">
+          <a class="btn" href={`${base}admissions/`}>Enquire Now</a>
+          <a class="btn ghost" href="tel:+919313920766">Call the School</a>
+          <a class="btn ghost" href="https://wa.me/919313920766" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn ghost" href={`${base}contact/`}>Visit Us</a>
+        </div>
+      </div>
+    </div>
+  </div></section>
+
+  <section style="padding-top:0"><div class="wrap">
+    <p class="label sky">Gallery</p>
+    <h2 class="big">Moments From Our School</h2>
+    <div class="gallery">
+      <figure><img src={`${base}images/student-flag.jpg`} alt="Student with the Tiranga" /><figcaption>Our School — Pride and Values</figcaption></figure>
+      <figure><img src={`${base}images/teacher-classroom.jpg`} alt="Teacher and children in the classroom" /><figcaption>Our School — Learning Together</figcaption></figure>
+      <figure><img src={`${base}images/crest.png`} alt="School crest" style="object-fit:contain;background:#fff;padding:2rem" /><figcaption>Our Identity</figcaption></figure>
+    </div>
+  </div></section>
+
+  <section id="contact" style="background:#f3f7fb"><div class="wrap split">
     <div>
-      <p class="eyebrow">About Our School</p>
-      <h2>Young Minds, Strong Foundations</h2>
-      <p>Our teaching places the child at the centre — building values, confidence and good habits alongside academic learning. Every child receives personal attention, so that the foundation for future success is truly strong.</p>
-      <p>The best way for parents to know us is to visit the school and experience the environment first-hand. Please call us to plan your visit.</p>
-      <a class="btn dark" href={`${base}#contact`}>Plan a School Visit</a>
+      <p class="label sky">Contact</p>
+      <h2 class="big">Visit Our School</h2>
+      <p class="lead">R S Care Public School<br />Tilpata Karanwas, Greater Noida,<br />Uttar Pradesh – 201306, India</p>
+      <p>School timing: <strong>7:00 a.m. – 1:00 p.m.</strong><br />
+      Phone / WhatsApp: <a href="tel:+919313920766"><strong>+91 93139 20766</strong></a><br />
+      Email: <a href="mailto:rscareinsurance@gmail.com">rscareinsurance@gmail.com</a></p>
+      <a class="btn navy" href="https://www.google.com/maps/search/?api=1&query=R+S+Care+Public+School+Tilpata+Karanwas+Greater+Noida+201306" target="_blank" rel="noopener">Get Directions</a>
     </div>
-    <img src={`${base}images/teacher-classroom.jpg`} alt="A teacher teaching at the board in a classroom" width="620" height="767" loading="lazy" />
+    <div class="ph"><img src={`${base}images/student-flag.jpg`} alt="R S Care Public School student" /></div>
   </div></section>
 
-  <section id="principal"><div class="wrap">
-    <p class="eyebrow">Principal's Message</p>
-    <h2>In the Principal's Words</h2>
-    <blockquote>
-      <p>For 25 years, R S Care Public School has provided quality education and earned the trust of parents through strong results and sincere care for every child.<br/>We invite you to visit our school and begin your child's bright future with us.</p>
-      <footer><strong>Ranbir Singh</strong><br/>Principal, R S Care Public School</footer>
-    </blockquote>
-  </div></section>
-
-  <section id="academics"><div class="wrap">
-    <p class="eyebrow">Academics</p>
-    <h2>Learning with Confidence, in English Medium</h2>
-    <div class="grid">
-      <div class="card"><h3>Early Learning</h3><p>Learning through play — speaking, listening, colours, shapes and good habits. A joyful beginning to school life.</p></div>
-      <div class="card"><h3>Language, Mathematics and Discovery</h3><p>Strong skills in English, mathematics and understanding of the world around us, with special attention to reading.</p></div>
-      <div class="card"><h3>All-Round Development</h3><p>Activities, teamwork and confidence alongside studies — children learn from experience, not from books alone.</p></div>
-    </div>
-  </div></section>
-
-  <section id="facilities"><div class="wrap">
-    <p class="eyebrow">Facilities</p>
-    <h2>The Right Environment for Learning</h2>
-    <div class="grid">
-      <div class="card"><h3>Learning Spaces</h3><p>Comfortable, well-lit classrooms where children can learn with full attention.</p></div>
-      <div class="card"><h3>Reading Culture</h3><p>A daily habit of reading — stories and books that build both language and thinking.</p></div>
-      <div class="card"><h3>Activities and Teamwork</h3><p>Group activities that teach children to work together and express themselves with confidence.</p></div>
-    </div>
-    <p class="note">For complete information and to visit the school, please call: <a href="tel:+919313920766">+91 93139 20766</a></p>
-  </div></section>
-
-  <section id="admissions"><div class="wrap">
-    <p class="eyebrow">Admissions</p>
-    <h2>Admission in Three Easy Steps</h2>
-    <ol class="steps">
-      <li><strong>Make an Enquiry</strong> — call or message us on WhatsApp.</li>
-      <li><strong>Visit the School</strong> — see the campus, classrooms and environment yourself, and ask your questions.</li>
-      <li><strong>Complete Registration</strong> — our office will guide you through the documents and the next steps.</li>
-    </ol>
-    <a class="btn" href={`${base}admissions/`}>Fill the Admission Enquiry Form</a>
-  </div></section>
-
-  <section id="contact"><div class="wrap">
-    <p class="eyebrow">Contact</p>
-    <h2>Contact the School</h2>
-    <div class="grid">
-      <div class="card"><h3>Address</h3><p>R S Care Public School,<br/>Tilpata Karanwas, Greater Noida,<br/>Uttar Pradesh – 201306, India</p>
-      <p><a href="https://www.google.com/maps/search/?api=1&query=R+S+Care+Public+School+Tilpata+Karanwas+Greater+Noida" target="_blank" rel="noopener">Get Directions on Google Maps</a></p></div>
-      <div class="card"><h3>Phone / WhatsApp</h3><p><a href="tel:+919313920766">+91 93139 20766</a></p><p>Email: <a href="mailto:rscareinsurance@gmail.com">rscareinsurance@gmail.com</a></p><p class="note">Please call us for admission enquiries.</p></div>
-      <div class="card"><h3>School Timing</h3><p>The school runs from <strong>7:00 a.m. to 1:00 p.m.</strong></p><p class="note">Please call before your visit to confirm a suitable time.</p></div>
-    </div>
-  </div></section>
+  <script>
+    const slides=[...document.querySelectorAll('.hero .slide')];
+    const dots=[...document.querySelectorAll('#heroDots button')];
+    let cur=0,timer;
+    const show=i=>{cur=i;slides.forEach((s,j)=>s.classList.toggle('on',j===i));dots.forEach((d,j)=>d.classList.toggle('on',j===i))};
+    const auto=()=>{timer=setInterval(()=>show((cur+1)%slides.length),5500)};
+    dots.forEach((d,i)=>d.onclick=()=>{clearInterval(timer);show(i);auto()}); auto();
+    const btns=[...document.querySelectorAll('#tabBtns button')];
+    const panels=[...document.querySelectorAll('.tabpanel')];
+    const count=document.getElementById('tabCount');
+    btns.forEach(b=>b.onclick=()=>{const i=+b.dataset.i;
+      btns.forEach(x=>x.classList.toggle('on',x===b));
+      panels.forEach(p=>p.classList.toggle('on',+p.dataset.p===i));
+      count.textContent='0'+(i+1)+' / 06';});
+  </script>
 </Base>

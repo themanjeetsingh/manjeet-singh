@@ -1,0 +1,15 @@
+---
+import Inner from '../components/Inner.astro';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const cards=[['Strong Concepts','Lessons build understanding step by step, so children learn deeply and remember for long.'],['Clear English','Daily speaking, reading and writing practice builds confident English communication.'],['Reading & Discovery','Books, questions and curiosity open the door to independent learning.'],['Character & Values','Honesty, discipline and kindness are practised every day, in and beyond the classroom.'],['Activities','Games, celebrations and creative activities support all-round growth and team spirit.'],['Personal Guidance','Teachers know every child and guide each one according to their pace and strengths.']];
+---
+<Inner title="Academics | R S Care Public School, Greater Noida" description="Academics at R S Care Public School, Tilpata Karanwas, Greater Noida — strong concepts, clear English, reading, values and all-round development." heading="Academics" label="Learning" intro="Concepts first, confidence always.">
+  <section><div class="wrap">
+    <p class="label sky">Our Approach</p><h2 class="big">Learning that builds a strong foundation</h2>
+    <p class="lead" style="max-width:65ch">Our teaching focuses on understanding, practice and confidence — so children enjoy learning and perform with pride.</p>
+    <div class="gallery" id="activities">
+      {cards.map(([t,d])=><article class="fac"><div class="pad"><h3>{t}</h3><p>{d}</p></div></article>)}
+    </div>
+    <p style="margin-top:2rem"><a class="btn navy" href={`${base}admissions/`}>Enquire About Admission</a></p>
+  </div></section>
+</Inner>

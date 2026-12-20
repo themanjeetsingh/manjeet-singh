@@ -1,0 +1,19 @@
+---
+import Inner from '../components/Inner.astro';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<Inner title="About | R S Care Public School, Tilpata Karanwas, Greater Noida" description="About R S Care Public School, Tilpata Karanwas, Greater Noida — 25 years of trust, English-medium learning, care, confidence and character." heading="The School" label="About Us" intro="A school built on care, trust and strong foundations." img="images/student-flag.jpg">
+  <section><div class="wrap split">
+    <div><p class="label sky">Our Story</p><h2 class="big">25 years of trust in our community</h2>
+    <p class="lead">R S Care Public School has served families of Tilpata Karanwas and nearby areas for 25 years, earning trust through sincere teaching and strong results.</p>
+    <p>As an English-medium school, we focus on clear concepts, confident communication and good values. Every child is known personally, guided patiently and encouraged to do their best — in studies, in activities and in character.</p>
+    <a class="btn navy" href={`${base}admissions/`}>Admission Enquiry</a></div>
+    <div class="ph"><img src={`${base}images/teacher-classroom.jpg`} alt="Teacher guiding children" /></div>
+  </div></section>
+  <section class="principal" id="principal"><div class="wrap">
+    <img src={`${base}images/crest.png`} alt="School crest" />
+    <p class="label" style="margin-top:1rem">Principal&rsquo;s Message</p>
+    <blockquote>&ldquo;For 25 years, R S Care Public School has provided quality education and earned the trust of parents through strong results and sincere care for every child. We invite you to visit our school and begin your child&rsquo;s bright future with us.&rdquo;</blockquote>
+    <p><strong style="color:var(--navy)">Ranbir Singh</strong><br /><span class="note">Principal, R S Care Public School</span></p>
+  </div></section>
+</Inner>

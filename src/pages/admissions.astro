@@ -1,21 +1,20 @@
 ---
-import Base from '../layouts/Base.astro';
-const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+import Inner from '../components/Inner.astro';
 ---
-<Base title="Admissions Open | R S Care Public School, Tilpata Karanwas, Greater Noida"
-      description="Admission enquiry for R S Care Public School, Tilpata Karanwas, Greater Noida — an English-medium school. Fill the enquiry form, call or WhatsApp +91 93139 20766.">
-  <section><div class="wrap split">
+<Inner title="Admissions Open | R S Care Public School, Tilpata Karanwas, Greater Noida" description="Admission enquiry for R S Care Public School, Tilpata Karanwas, Greater Noida — an English-medium school. Fill the enquiry form, call or WhatsApp +91 93139 20766." heading="Admissions" label="Admissions Open" intro="Begin your child&rsquo;s journey with a visit to our school.">
+  <section><div class="wrap split" style="align-items:start">
     <div>
-      <p class="eyebrow">Admissions</p>
-      <h1>Admission Enquiry</h1>
-      <p>To enquire about admission at our English-medium school, please fill this form — it will be sent to the school on WhatsApp. You may also call us: <a href="tel:+919313920766">+91 93139 20766</a></p>
-      <ol class="steps">
-        <li><strong>Enquiry</strong> — contact us through the form, a call or WhatsApp.</li>
+      <p class="label sky">How to Apply</p><h2 class="big">Three simple steps</h2>
+      <ol class="steps" style="color:var(--ink)">
+        <li><strong>Enquire</strong> — contact us through the form, a call or WhatsApp.</li>
         <li><strong>School Visit</strong> — see the campus and environment yourself.</li>
         <li><strong>Registration</strong> — our office will guide you through the documents and steps.</li>
       </ol>
+      <p>Prefer to talk? Call us: <a href="tel:+919313920766"><strong>+91 93139 20766</strong></a><br />
+      School timing: <strong>7:00 a.m. – 1:00 p.m.</strong></p>
     </div>
-    <form id="enquiry">
+    <form class="card" id="enquiry">
+      <h3 style="font-size:1.5rem;margin-top:0">Admission Enquiry</h3>
       <label for="parent">Parent / Guardian Name *</label>
       <input id="parent" name="parent" required autocomplete="name" />
       <label for="phone">Phone Number *</label>
@@ -26,7 +25,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
       <input id="class" name="class" placeholder="Write the class" />
       <label for="msg">Message</label>
       <textarea id="msg" name="msg" rows="3" placeholder="Write your question here"></textarea>
-      <button type="submit">Send Enquiry on WhatsApp</button>
+      <button class="btn" type="submit" style="margin-top:1.4rem;border:0;cursor:pointer">Send Enquiry on WhatsApp</button>
       <p class="note">On submitting, WhatsApp will open — your details go directly to the school and are not saved on this website.</p>
     </form>
   </div></section>
@@ -38,4 +37,4 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
       window.open('https://wa.me/919313920766?text=' + encodeURIComponent(text), '_blank');
     });
   </script>
-</Base>
+</Inner>
