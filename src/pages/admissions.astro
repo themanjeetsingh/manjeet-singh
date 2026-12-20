@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<Base title="Admissions Open | R S Care Public School, Tilpata Karanwas, Greater Noida"
+      description="R S Care Public School mein Nursery se Class V tak admission ki jaankari. Fees call par milegi — +91 93139 20766. Enquiry form bharein ya WhatsApp karein.">
+  <section><div class="wrap split">
+    <div>
+      <p class="eyebrow">Admissions</p>
+      <h1>Admission enquiry</h1>
+      <p>Nursery se Class V tak (English medium) admission ke liye form bharein — form WhatsApp par school ko bhej diya jayega. Fees ki jaankari call par milegi: <a href="tel:+919313920766">+91 93139 20766</a></p>
+      <ol class="steps">
+        <li><strong>Enquiry</strong> — form, call ya WhatsApp se sampark karein.</li>
+        <li><strong>School visit</strong> — campus aur mahaul khud dekhein.</li>
+        <li><strong>Registration</strong> — office documents aur steps bata dega.</li>
+      </ol>
+    </div>
+    <form id="enquiry">
+      <label for="parent">Parent / Guardian ka naam *</label>
+      <input id="parent" name="parent" required autocomplete="name" />
+      <label for="phone">Phone number *</label>
+      <input id="phone" name="phone" type="tel" required autocomplete="tel" />
+      <label for="student">Student ka naam</label>
+      <input id="student" name="student" />
+      <label for="class">Class jisme admission chahiye</label>
+      <select id="class" name="class">
+        <option>Nursery</option><option>KG</option>
+        <option>Class I</option><option>Class II</option><option>Class III</option>
+        <option>Class IV</option><option>Class V</option>
+      </select>
+      <label for="msg">Message</label>
+      <textarea id="msg" name="msg" rows="3" placeholder="Koi sawaal ho to yahan likhein"></textarea>
+      <button type="submit">WhatsApp par enquiry bhejein</button>
+      <p class="note">Form bharne par WhatsApp khulega — jaankari seedha school ko jayegi, website par save nahi hoti.</p>
+    </form>
+  </div></section>
+  <script>
+    document.getElementById('enquiry').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const f = new FormData(e.target);
+      const text = `Namaste, admission enquiry:\nParent: ${f.get('parent')}\nPhone: ${f.get('phone')}\nStudent: ${f.get('student') || '-'}\nClass: ${f.get('class')}\nMessage: ${f.get('msg') || '-'}`;
+      window.open('https://wa.me/919313920766?text=' + encodeURIComponent(text), '_blank');
+    });
+  </script>
+</Base>

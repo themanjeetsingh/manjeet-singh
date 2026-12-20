@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://themanjeetsingh.github.io/manjeet-singh/sitemap-index.xml

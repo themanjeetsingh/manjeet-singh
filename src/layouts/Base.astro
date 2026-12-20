@@ -1,0 +1,115 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const { title, description, image = 'images/student-flag.jpg' } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL(base + image, Astro.site);
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "School",
+  "name": "R S Care Public School",
+  "description": "English-medium school for Nursery to Class V in Tilpata Karanwas, Greater Noida.",
+  "telephone": "+91-93139-20766",
+  "email": "rscareinsurance@gmail.com",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Tilpata Karanwas",
+    "addressLocality": "Greater Noida",
+    "addressRegion": "Uttar Pradesh",
+    "postalCode": "201306",
+    "addressCountry": "IN"
+  },
+  "url": new URL(base, Astro.site).toString(),
+  "logo": new URL(base + 'images/crest.png', Astro.site).toString(),
+  "image": ogImage.toString()
+};
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={ogImage} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/png" href={`${base}images/crest.png`} />
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <style>
+    :root{--navy:#0a1f44;--navy2:#122f63;--gold:#c9a227;--gold2:#e8c766;--ink:#1b2430;--muted:#5a6577;--bg:#fbf9f4;--card:#fff;--line:#e7e0cf}
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--bg);line-height:1.65}
+    h1,h2,h3{line-height:1.15;color:var(--navy)} p{margin:.6em 0}
+    a{color:var(--navy2)} img{max-width:100%;height:auto;display:block}
+    .wrap{max-width:1120px;margin:auto;padding:0 1.1rem}
+    .topbar{background:var(--navy);color:#e9e2cf;font-size:.92rem}
+    .topbar .wrap{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;justify-content:space-between;padding-top:.45rem;padding-bottom:.45rem}
+    .topbar a{color:var(--gold2);text-decoration:none;font-weight:700}
+    header.site{background:#fff;border-bottom:3px solid var(--gold);position:sticky;top:0;z-index:10}
+    header.site .wrap{display:flex;align-items:center;gap:.9rem;padding-top:.6rem;padding-bottom:.6rem}
+    header.site img{width:52px;height:52px;object-fit:contain}
+    .brand{font-size:1.25rem;font-weight:700;color:var(--navy);line-height:1.2}
+    .brand small{display:block;font-size:.82rem;color:var(--muted);font-weight:400}
+    nav{margin-left:auto;display:flex;gap:1.1rem;flex-wrap:wrap}
+    nav a{text-decoration:none;font-weight:700;color:var(--navy)}
+    nav a:hover{color:var(--gold)}
+    .hero{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff}
+    .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:2rem;align-items:center;padding-top:2.6rem;padding-bottom:2.6rem}
+    .hero h1{color:#fff;font-size:clamp(2rem,5vw,3.2rem);margin:.2em 0}
+    .hero .kicker{color:var(--gold2);letter-spacing:.14em;text-transform:uppercase;font-size:.85rem;font-weight:700}
+    .hero img{border-radius:18px;border:4px solid var(--gold);aspect-ratio:4/4.4;object-fit:cover;width:100%}
+    .btn{display:inline-block;background:var(--gold);color:#141414;padding:.75rem 1.4rem;border-radius:999px;text-decoration:none;font-weight:700;margin:.4rem .4rem .4rem 0}
+    .btn.alt{background:transparent;color:#fff;border:2px solid #fff}
+    .btn.dark{background:var(--navy);color:#fff}
+    section{padding:2.6rem 0}
+    .eyebrow{color:var(--gold);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.85rem}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.1rem;margin-top:1.2rem}
+    .card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:14px;padding:1.3rem}
+    .card h3{margin-top:0}
+    .split{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
+    .split img{border-radius:16px;aspect-ratio:4/3.4;object-fit:cover;width:100%}
+    .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-top:1.2rem}
+    .fact{background:var(--navy);color:#fff;border-radius:14px;padding:1.2rem}
+    .fact strong{color:var(--gold2);display:block;font-size:1.15rem}
+    ol.steps{counter-reset:s;list-style:none;padding:0}
+    ol.steps li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.1rem 1.1rem 4.2rem;margin:.8rem 0;position:relative}
+    ol.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:1rem;top:1rem;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--gold);color:#141414;font-weight:700;display:grid;place-items:center}
+    form{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.4rem}
+    label{display:block;font-weight:700;margin:.9rem 0 .3rem;color:var(--navy)}
+    input,select,textarea{width:100%;padding:.7rem;border:1px solid #c8cdd6;border-radius:10px;font:inherit}
+    button{background:var(--gold);border:0;padding:.8rem 1.5rem;border-radius:999px;font-weight:700;font-size:1rem;cursor:pointer;margin-top:1rem}
+    .note{font-size:.92rem;color:var(--muted)}
+    footer{background:var(--navy);color:#e9e2cf;padding:2.2rem 0;margin-top:1rem}
+    footer a{color:var(--gold2)}
+    .wa{position:fixed;right:1rem;bottom:1rem;background:#1faa55;color:#fff;padding:.8rem 1.2rem;border-radius:999px;text-decoration:none;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.25);z-index:20}
+    @media(max-width:760px){.hero .wrap,.split{grid-template-columns:1fr}nav{gap:.7rem;font-size:.95rem}.brand{font-size:1.05rem}}
+  </style>
+</head>
+<body>
+  <div class="topbar"><div class="wrap">
+    <span>Tilpata Karanwas, Greater Noida · School timing: 7:00 am – 1:00 pm</span>
+    <a href="tel:+919313920766">Call: +91 93139 20766</a>
+  </div></div>
+  <header class="site"><div class="wrap">
+    <img src={`${base}images/crest.png`} alt="R S Care Public School crest" width="200" height="200" />
+    <div class="brand">R S Care Public School<small>Nursery to Class V · English Medium</small></div>
+    <nav aria-label="Main">
+      <a href={`${base}#about`}>About</a><a href={`${base}#principal`}>Principal</a>
+      <a href={`${base}#academics`}>Academics</a>
+      <a href={`${base}#facilities`}>Facilities</a><a href={`${base}admissions/`}>Admissions</a>
+      <a href={`${base}#contact`}>Contact</a>
+    </nav>
+  </div></header>
+  <main><slot /></main>
+  <footer><div class="wrap">
+    <p><strong>R S Care Public School</strong> — Tilpata Karanwas, Greater Noida, Uttar Pradesh – 201306, India</p>
+    <p>Admissions enquiry: <a href="tel:+919313920766">+91 93139 20766</a> · <a href={`${base}admissions/`}>How to apply</a></p>
+    <p class="note" style="color:#b9c2d4">© {new Date().getFullYear()} R S Care Public School. Fees and admission details are shared by the school office on call.</p>
+  </div></footer>
+  <a class="wa" href="https://wa.me/919313920766?text=Namaste%2C%20mujhe%20admission%20ki%20jaankari%20chahiye" target="_blank" rel="noopener">WhatsApp karein</a>
+</body>
+</html>

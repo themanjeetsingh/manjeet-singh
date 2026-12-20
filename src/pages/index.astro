@@ -1,0 +1,92 @@
+---
+import Base from '../layouts/Base.astro';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<Base title="R S Care Public School | Nursery to Class V, Tilpata Karanwas, Greater Noida"
+      description="R S Care Public School, Tilpata Karanwas, Greater Noida — English-medium classes from Nursery to Class V. Admissions enquiry: call +91 93139 20766.">
+  <div class="hero"><div class="wrap">
+    <div>
+      <p class="kicker">Tilpata Karanwas · Greater Noida</p>
+      <h1>Where young minds find their wings</h1>
+      <p>R S Care Public School mein Nursery se Class V tak English-medium padhai hoti hai — ek caring mahaul mein, jahan har bachcha confidence ke saath seekhta hai.</p>
+      <p>
+        <a class="btn" href={`${base}admissions/`}>Admission ki jaankari</a>
+        <a class="btn alt" href="tel:+919313920766">Call karein: 93139 20766</a>
+      </p>
+    </div>
+    <img src={`${base}images/student-flag.jpg`} alt="R S Care Public School ka student Tiranga ke saath" width="720" height="856" loading="eager" />
+  </div></div>
+
+  <section><div class="wrap">
+    <div class="facts">
+      <div class="fact"><strong>Nursery – Class V</strong>English-medium classes</div>
+      <div class="fact"><strong>School timing</strong>Subah 7:00 baje se dopahar 1:00 baje tak</div>
+      <div class="fact"><strong>Fees</strong>Call par jaankari milegi</div>
+      <div class="fact"><strong>Location</strong>Tilpata Karanwas, Greater Noida</div>
+    </div>
+  </div></section>
+
+  <section id="about"><div class="wrap split">
+    <div>
+      <p class="eyebrow">About our school</p>
+      <h2>Chhoti umar, mazboot neev</h2>
+      <p>Hamare yahan padhai bachche ko centre mein rakhkar hoti hai — values, confidence aur achhi aadatein, padhai ke saath-saath. Har bachche par dhyaan diya jata hai taaki uski neev mazboot bane.</p>
+      <p>Parents ke liye sabse achha tareeka hai school aakar mahaul khud dekhna. Visit ke liye pehle call kar lein.</p>
+      <a class="btn dark" href={`${base}#contact`}>School visit plan karein</a>
+    </div>
+    <img src={`${base}images/teacher-classroom.jpg`} alt="Classroom mein teacher board par padhate hue" width="620" height="767" loading="lazy" />
+  </div></section>
+
+      <section id="principal"><div class="wrap">
+      <p class="eyebrow">Principal's Message</p>
+      <h2>Principal ke shabdon mein</h2>
+      <blockquote>
+        <p>Namaste. R S Care Public School pichhle 25 saalon se Tilpata Karanwas aur aas-paas ke bachchon ko achhi shiksha de raha hai. Hamara maanna hai ki chhoti umar mein mili mazboot neev hi bachche ke poore jeevan ki safalta tay karti hai — isiliye hum Nursery se Class V tak har bachche par vyaktigat dhyaan dete hain.</p>
+        <p>Hamare bachchon ke parinaam hamesha aage rehte hain, aur yahi hamari sabse badi pehchan hai. Parents ka bharosa hi hamari poonji hai, aur hum is bharose ko har din apne kaam se nibhate hain.</p>
+        <p>Main aapko school aakar hamara mahaul khud dekhne ka nimantran deta hoon. Aaiye, miliye, aur apne bachche ke ujjwal bhavishya ki shuruaat hamare saath kijiye.</p>
+        <footer><strong>Ranbir Singh</strong><br/>Principal, R S Care Public School</footer>
+      </blockquote>
+    </div></section>
+    <section id="academics"><div class="wrap">
+    <p class="eyebrow">Academics</p>
+    <h2>Nursery se Class V tak, English medium</h2>
+    <div class="grid">
+      <div class="card"><h3>Nursery &amp; KG</h3><p>Khel-khel mein seekhna — bolna, sunna, rang, aakaar aur achhi aadatein. Bachche ke school jeevan ki pyaari shuruaat.</p></div>
+      <div class="card"><h3>Classes I – V</h3><p>English, Hindi, Maths aur aas-paas ki duniya ki samajh — reading par khaas dhyaan, taaki aage ki padhai aasan ho.</p></div>
+      <div class="card"><h3>All-round development</h3><p>Padhai ke saath activities, teamwork aur confidence — bachcha sirf kitaabon se nahi, anubhav se bhi seekhta hai.</p></div>
+    </div>
+  </div></section>
+
+  <section id="facilities"><div class="wrap">
+    <p class="eyebrow">Facilities</p>
+    <h2>Seekhne ke liye sahi mahaul</h2>
+    <div class="grid">
+      <div class="card"><h3>Learning spaces</h3><p>Aaramdayak, roshni bhare kamre jahan bachche dhyaan se padh sakein.</p></div>
+      <div class="card"><h3>Reading culture</h3><p>Roz padhne ki aadat — kahani aur kitaabon se bachchon ki bhasha aur soch dono badhti hain.</p></div>
+      <div class="card"><h3>Activities &amp; teamwork</h3><p>Group activities se bachche mil-julkar kaam karna aur apni baat rakhna seekhte hain.</p></div>
+    </div>
+    <p class="note">Facilities ki poori jaankari aur school visit ke liye call karein: <a href="tel:+919313920766">+91 93139 20766</a></p>
+  </div></section>
+
+  <section id="admissions"><div class="wrap">
+    <p class="eyebrow">Admissions</p>
+    <h2>Admission teen aasan steps mein</h2>
+    <ol class="steps">
+      <li><strong>Enquiry karein</strong> — call ya WhatsApp par bachche ki class batayein. Fees ki jaankari bhi call par hi milegi.</li>
+      <li><strong>School visit karein</strong> — aakar campus, classrooms aur mahaul khud dekhein, apne sawaal poochhein.</li>
+      <li><strong>Registration poora karein</strong> — office aapko documents aur aage ke steps bata dega.</li>
+    </ol>
+    <a class="btn" href={`${base}admissions/`}>Admission enquiry form bharein</a>
+  </div></section>
+
+  <section id="contact"><div class="wrap">
+    <p class="eyebrow">Contact</p>
+    <h2>School se sampark karein</h2>
+    <div class="grid">
+      <div class="card"><h3>Address</h3><p>R S Care Public School,<br/>Tilpata Karanwas, Greater Noida,<br/>Uttar Pradesh – 201306, India</p>
+      <p><a href="https://www.google.com/maps/search/?api=1&query=R+S+Care+Public+School+Tilpata+Karanwas+Greater+Noida" target="_blank" rel="noopener">Google Maps par raasta dekhein</a></p></div>
+      <div class="card"><h3>Phone / WhatsApp</h3><p><a href="tel:+919313920766">+91 93139 20766</a></p><p>Email: <a href="mailto:rscareinsurance@gmail.com">rscareinsurance@gmail.com</a></p><p class="note">Fees aur admission ki jaankari ke liye call karein.</p></div>
+      <div class="card"><h3>School timing</h3><p>School subah <strong>7:00 baje se dopahar 1:00 baje</strong> tak chalta hai.</p><p class="note">Visit se pehle call karke samay pakka kar lein.</p></div>
+    </div>
+  </div></section>
+</Base>

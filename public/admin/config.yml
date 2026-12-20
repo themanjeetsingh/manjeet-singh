@@ -1,0 +1,17 @@
+# Decap CMS — GitHub repo connect hone par repo/branch yahan set hoga
+backend:
+  name: github
+  repo: themanjeetsingh/manjeet-singh
+  branch: main
+media_folder: "public/images"
+public_folder: "/manjeet-singh/images"
+collections:
+  - name: "pages"
+    label: "Pages"
+    folder: "src/content/pages"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Description (Google me dikhega)", name: "description", widget: "text" }
+      - { label: "Body", name: "body", widget: "markdown" }
